@@ -197,10 +197,12 @@ class EasyEquities {
 
 				await page.locator("input#js-value-amount").fill(amount.toString());
 
+				await page.locator("span#tradeValueDisplay").waitFor({ state: 'visible' });
+
 				await page.locator("button[data-bind*=performTradeOperation]").click();
 
 				try {
-					await page.waitForURL(/.+BuyInstruction/);
+					await page.waitForURL(/.+Buy|.+BuyInstruction/);
 				}
 				catch {
 					page.close();
